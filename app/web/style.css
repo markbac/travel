@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; --page: #f4f6f8; --card: #fff; --ink: #191919; --ink2: #5f6468; --edge: #0003; --accent: #1b64be; --bad: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --page: #111315; --card: #1b1e21; --ink: #efefef; --ink2: #a2a6aa; --edge: #fff3; --accent: #6aabf1; --bad: #ff8a80; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--page); }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+h1 { margin: 4px 0 12px; } h2 { margin: 0 0 4px; font-size: 20px; } h3 { margin: 18px 0 6px; font-size: 16px; }
+section { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+p { margin: 0 0 10px; color: var(--ink2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink2); }
+label.tick { flex-direction: row; align-items: center; min-height: 44px; }
+input { font: inherit; font-size: 16px; min-height: 44px; min-width: 0; padding: 0 10px; color: var(--ink); background: var(--page); border: 1px solid var(--edge); border-radius: 8px; }
+input[type=checkbox] { min-height: 0; width: 22px; height: 22px; }
+button { font: inherit; min-height: 44px; padding: 0 16px; color: var(--ink); background: var(--page); border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; }
+button.main { background: var(--accent); color: var(--card); font-weight: 600; }
+.item { border: 1px solid var(--edge); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.item .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+.line span:last-child { color: var(--ink2); text-align: right; }
+.bad { color: var(--bad); }
+footer { position: sticky; bottom: 0; display: flex; gap: 14px; align-items: center; padding: 12px 0; background: var(--page); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

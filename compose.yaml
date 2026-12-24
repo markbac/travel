@@ -1,0 +1,24 @@
+# Travel: journey times and live buses for LumaBoard and ESP devices. See README.md
+services:
+  travel:
+    build: ${SOURCE:-.}
+    image: travel:local
+    container_name: travel
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${PORT:-8105}:${PORT:-8105}"
+    environment:
+      - TZ=${TZ:-Europe/London}
+      - PORT=${PORT:-8105}
+      - HOME_NETWORKS=${HOME_NETWORKS:-}
+    volumes:
+      - ./data:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    labels:
+      - wud.watch=false

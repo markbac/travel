@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Travel</h1>
+  <section aria-labelledby="h-now"><h2 id="h-now">Right now</h2><div id="journeys"></div><div id="buses"></div></section>
+  <form id="settings" autocomplete="off">
+    <section><h2>Home</h2><p>Used for buses when a route has no stop of its own.</p>
+      <div class="grid"><label>Latitude<input name="home.lat" inputmode="decimal" placeholder="51.50"></label>
+      <label>Longitude<input name="home.lon" inputmode="decimal" placeholder="-0.10"></label></div></section>
+    <section><h2>Journeys</h2><p>Live traffic from TomTom. Get a free key at developer.tomtom.com.</p>
+      <div class="grid"><label>TomTom key<input name="traffic.apiKey" type="password" autocomplete="off"></label>
+      <label>Name for home<input name="traffic.home.name"></label>
+      <label>Home address or postcode<input name="traffic.home.address"></label>
+      <label>Show journeys home after<input name="traffic.returnAfter" placeholder="12:00"></label>
+      <label>Incidents within (km of home)<input name="traffic.incidentRadiusKm" type="number" min="2" max="45"></label>
+      <label>Country code<input name="traffic.country" maxlength="2"></label></div>
+      <h3>Places</h3><div id="places"></div><button type="button" id="add-place">Add a place</button></section>
+    <section><h2>Buses</h2><p>Live positions from the Bus Open Data Service. Get a free key at data.bus-data.dft.gov.uk.</p>
+      <div class="grid"><label>Bus Open Data key<input name="bus.apiKey" type="password" autocomplete="off"></label></div>
+      <h3>Routes</h3><div id="routes"></div><button type="button" id="add-route">Add a route</button></section>
+    <footer><button class="main">Save</button><span id="said" role="status"></span></footer>
+  </form>
+</main>
+<script src="app.js" type="module"></script>
+</html>
